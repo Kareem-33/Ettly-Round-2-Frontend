@@ -1,73 +1,74 @@
-# React + TypeScript + Vite
+# Ettly Calculation Tree (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the frontend for the Ettly "Calculation Tree" application, a full-stack project where users can start discussions with a number and others can reply with mathematical operations.
 
-Currently, two official plugins are available:
+This application is built with **React**, **TypeScript**, and **Vite**, and uses **Zustand** for state management.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+  - **Live Frontend:** [https://ettly-round-2-frontend.netlify.app/](https://ettly-round-2-frontend.netlify.app/)
+  - **Backend Repository:** [https://github.com/Kareem-33/Ettly-Round-2-Backend](https://www.google.com/search?q=https://github.com/Kareem-33/Ettly-Round-2-Backend)
 
-## React Compiler
+-----
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## \#\# Features
 
-## Expanding the ESLint configuration
+  * **User Authentication:** Users can register and log in to participate.
+  * **Create Calculations:** Logged-in users can start a new "tree" by posting a starting number.
+  * **Reply with Operations:** Users can reply to any calculation (a "node") by choosing an operation (`+`, `-`, `*`, `/`) and a new number.
+  * **Recursive Tree View:** All calculations are displayed in a nested tree structure, similar to a comment thread.
+  * **Public View:** All users (even if not registered) can view the entire calculation tree.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+-----
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## \#\# Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+  * **Framework:** [React](https://reactjs.org/)
+  * **Bundler:** [Vite](https://vitejs.dev/)
+  * **Language:** [TypeScript](https://www.typescriptlang.org/)
+  * **State Management:** [Zustand](https://github.com/pmndrs/zustand)
+  * **API Client:** [Axios](https://axios-http.com/)
+  * **Routing:** [React Router DOM](https://reactrouter.com/)
+  * **UI/Styling:** [Tailwind CSS](https://tailwindcss.com/)
+  * **Icons:** [Lucide React](https://lucide.dev/)
+  * **Notifications:** [React Hot Toast](https://react-hot-toast.com/)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+-----
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## \#\# Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### \#\#\# Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+  * Node.js (v18 or newer)
+  * A running instance of the [backend server](https://www.google.com/search?q=https://github.com/Kareem-33/Ettly-Round-2-Backend).
+
+### \#\#\# Installation & Setup
+
+1.  **Clone the repository:**
+
+    ```bash
+    git clone https://github.com/Kareem-33/Ettly-Round-2-Frontend.git
+    cd Ettly-Round-2-Frontend
+    ```
+
+2.  **Install dependencies:**
+
+    ```bash
+    npm install
+    ```
+
+3.  **Set up environment variables:**
+
+    Create a file named `.env` in the root of the project and add the URL of your running backend:
+
+    ```.env
+    VITE_API_BASE_URL=http://localhost:4444
+    ```
+
+    *(Change the URL if your backend is running on a different port or is already deployed).*
+
+4.  **Run the development server:**
+
+    ```bash
+    npm run dev
+    ```
+
+    The application will be available at `http://localhost:5173`.
